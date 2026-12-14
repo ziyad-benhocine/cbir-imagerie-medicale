@@ -1,0 +1,10 @@
+opencv-python
+numpy
+pandas
+matplotlib
+Pillow
+customtkinter
+huggingface_hub
+tqdm
+pyarrow
+pytest
