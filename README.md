@@ -1,41 +1,41 @@
-# Recherche d'images médicales par le contenu (CBIR)
+# Content-Based Medical Image Retrieval (CBIR)
 
-Moteur de recherche d'images radiologiques : on donne une image (fichier local ou lien web) et le programme retrouve les images les plus proches dans une base médicale, avec un score de similarité.
+Search engine for radiology images: give it an image (local file or web link) and it finds the most similar images in a medical database, with a similarity score.
 
-## Ce que fait le moteur
+## How it works
 
-La similarité entre deux images combine plusieurs critères, chacun réglable depuis l'interface :
+Similarity between two images combines several criteria, each adjustable from the interface:
 
-- **Couleur** : histogrammes RGB normalisés
-- **Texture** : contraste local
-- **Forme** : moments de Hu
-- **Luminosité** moyenne
+- **Color**: normalized RGB histograms
+- **Texture**: local contrast
+- **Shape**: Hu moments
+- **Average brightness**
 
-Fonctionnalités :
+Features:
 
-- index des caractéristiques de toute la base, sauvegardé en `.pkl` pour ne pas tout recalculer
-- filtres par type d'examen (radio, scanner, IRM, échographie) et par région anatomique (tête, thorax, membres…)
-- **recherche incrémentale** façon Pinterest : un clic sur un résultat relance la recherche à partir de cette image
-- interface graphique complète en CustomTkinter, et version en ligne de commande
-- tests unitaires sur les calculs (histogrammes, distances, index, recherche)
-- étude comparative RGB contre HSV (dossier `comparaison_rgb_hsv/`)
+- feature index for the whole database, saved as `.pkl` to avoid recomputing everything
+- filters by exam type (X-ray, CT, MRI, ultrasound) and body region (head, chest, limbs…)
+- **Pinterest-style incremental search**: clicking a result runs a new search from that image
+- full graphical interface built with CustomTkinter, plus a command-line version
+- unit tests for the computations (histograms, distances, index, search)
+- RGB vs HSV comparative study (`comparaison_rgb_hsv/` folder)
 
-## Données
+## Data
 
-Base : [ROCO-radiology](https://huggingface.co/datasets/mdwiratathya/ROCO-radiology) (Hugging Face). Quelques images d'exemple sont fournies dans `data/images/` pour tester sans rien télécharger.
+Dataset: [ROCO-radiology](https://huggingface.co/datasets/mdwiratathya/ROCO-radiology) (Hugging Face). A few sample images are included in `data/images/` to try it without downloading anything.
 
-## Lancer le projet
+## Getting started
 
 ```bash
 pip install -r requirements.txt
 
-# (facultatif) télécharger et extraire la base ROCO complète
+# (optional) download and extract the full ROCO dataset
 python installeur.py
 python extraire.py
 
-# interface graphique
+# graphical interface
 python interface.py
-# ou version console
+# or command-line version
 python main.py
 
 # tests
@@ -44,14 +44,14 @@ pytest tests
 
 ## Structure
 
-| Dossier / fichier | Rôle |
+| Folder / file | Purpose |
 |---|---|
-| `src/` | extraction des caractéristiques, index, distance, recherche, recherche incrémentale |
-| `tests/` | tests unitaires |
-| `comparaison_rgb_hsv/` | expérimentation RGB contre HSV |
-| `interface.py` | interface graphique |
-| `main.py` | version console |
-| `installeur.py`, `extraire.py` | téléchargement et extraction de la base |
+| `src/` | feature extraction, index, distance, search, incremental search |
+| `tests/` | unit tests |
+| `comparaison_rgb_hsv/` | RGB vs HSV experiment |
+| `interface.py` | graphical interface |
+| `main.py` | command-line version |
+| `installeur.py`, `extraire.py` | dataset download and extraction |
 
 ## Stack
 
